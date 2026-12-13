@@ -32,6 +32,9 @@ after changing code or input files. `go run .` picks up changes by itself.
 
    It also registers the day in `internal/days/days.go`.
 
+   If the puzzle has no example, use `aoc new 2 --no-example`, or delete
+   `day02_example.txt`, and skip steps 3 and 4.
+
 2. Get your input, with `aoc fetch 2` (see below) or by pasting it into `day02.txt`.
 3. Paste the puzzle's example into `day02_example.txt`.
 4. Set `wantPart1` in the test file to the example's answer.
@@ -60,6 +63,8 @@ aoc run 5 -i my.txt       # use a file from disk
 | `-i`, `--input` | Read input from a file (overrides `-e`)  |
 | `-a`, `--all`   | Run every registered day                 |
 
+With `-e`, a day that has no `_example.txt` file is skipped, which isn't an error.
+
 A part you haven't written yet prints `not implemented` and isn't treated as an error.
 
 `run --all` accepts `-e` and `-p`, but not `-i` or a day number. If a day fails, the
@@ -69,11 +74,13 @@ others still run, and the errors are listed at the end with a non-zero exit code
 
 ```sh
 aoc new 5
+aoc new 5 --no-example    # don't create an example input file
 aoc new 5 --force         # overwrite an existing day
 ```
 
 **`--force` replaces the day's `.go` and test files, so any solution in them is lost.**
-Existing input files are left alone.
+Existing input files are left alone, but a deleted example file is created again
+unless you add `--no-example`.
 
 ### `fetch`
 
@@ -100,7 +107,8 @@ the request, as Advent of Code asks of automated tools.
 aoc list
 ```
 
-Shows each registered day and whether its real and example inputs are present.
+Shows each registered day, whether its real input is present, and whether it has an
+example (`none` if not).
 
 ## Testing
 
@@ -109,7 +117,8 @@ go test ./...                       # everything
 go test -v ./internal/days/day05/   # one day, with details
 ```
 
-A part's example test is skipped while its `want` value is empty.
+A part's example test is skipped while its `want` value is empty. The whole test is
+skipped if the day has no example file.
 
 ## Layout
 

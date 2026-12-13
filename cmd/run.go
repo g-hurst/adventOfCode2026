@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 
 	"github.com/spf13/cobra"
 
@@ -72,6 +73,11 @@ func runDay(out io.Writer, day int, o runOpts) error {
 		in, err = input.ReadPath(o.inputPath)
 	} else {
 		in, err = input.Read(day, o.example)
+		// Not every puzzle has an example, so a missing one is not a failure.
+		if o.example && errors.Is(err, fs.ErrNotExist) {
+			fmt.Fprintf(out, "Day %02d: no example, skipped\n", day)
+			return nil
+		}
 	}
 	if err != nil {
 		return err

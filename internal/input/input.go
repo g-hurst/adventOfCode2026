@@ -26,11 +26,12 @@ func Name(day int, example bool) string {
 }
 
 // Read returns a day's embedded input with exactly one trailing newline removed.
+// The error for a missing file matches fs.ErrNotExist.
 func Read(day int, example bool) (string, error) {
 	name := Name(day, example)
 	b, err := data.ReadFile("data/" + name)
 	if errors.Is(err, fs.ErrNotExist) {
-		return "", fmt.Errorf("no input for day %d: add internal/input/data/%s", day, name)
+		return "", fmt.Errorf("no input for day %d: add internal/input/data/%s: %w", day, name, fs.ErrNotExist)
 	}
 	if err != nil {
 		return "", err

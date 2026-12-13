@@ -37,6 +37,8 @@ func (Solution) Part2(input string) (string, error) {
 var testTmpl = template.Must(template.New("test").Parse(`package day{{.NN}}
 
 import (
+	"errors"
+	"io/fs"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -52,6 +54,9 @@ const (
 
 func TestExample(t *testing.T) {
 	in, err := input.Read({{.N}}, true)
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no example for this day")
+	}
 	require.NoError(t, err)
 
 	tests := []struct {
@@ -76,7 +81,7 @@ func TestExample(t *testing.T) {
 `))
 
 func newNewCmd() *cobra.Command {
-	var force bool
+	var force, noExample bool
 	c := &cobra.Command{
 		Use:   "new <day>",
 		Short: "Scaffold a day package, its input files, and its registration",
@@ -90,14 +95,15 @@ func newNewCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return scaffold(cmd, root, day, force)
+			return scaffold(cmd, root, day, force, noExample)
 		},
 	}
 	c.Flags().BoolVar(&force, "force", false, "overwrite an existing day package")
+	c.Flags().BoolVar(&noExample, "no-example", false, "don't create an example input file")
 	return c
 }
 
-func scaffold(cmd *cobra.Command, root string, day int, force bool) error {
+func scaffold(cmd *cobra.Command, root string, day int, force, noExample bool) error {
 	nn := fmt.Sprintf("%02d", day)
 	pkgDir := filepath.Join(root, "internal", "days", "day"+nn)
 	if _, err := os.Stat(pkgDir); err == nil && !force {
@@ -123,7 +129,11 @@ func scaffold(cmd *cobra.Command, root string, day int, force bool) error {
 	}
 
 	// Input files: create empty placeholders, never truncate ones that already exist.
-	for _, name := range []string{"day" + nn + ".txt", "day" + nn + "_example.txt"} {
+	names := []string{"day" + nn + ".txt"}
+	if !noExample {
+		names = append(names, "day"+nn+"_example.txt")
+	}
+	for _, name := range names {
 		p := filepath.Join(root, "internal", "input", "data", name)
 		f, err := os.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
 		if err == nil {

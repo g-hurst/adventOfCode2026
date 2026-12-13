@@ -34,9 +34,32 @@ func (Solution) Part2(input string) (string, error) {
 	for _, c := range input {
 		colorTotals[c]++
 	}
-	for _, c := range colors {
-		fmt.Printf("%c: %d\n", c, colorTotals[c])
+	// wheelBack finds the next color behind c that still has instructions left.
+	// It returns c itself when none remain.
+	wheelBack := func(c rune) (rune, int) {
+		from := strings.IndexRune(colors, c)
+		for steps := 1; steps < len(colors); steps++ {
+			next := rune(colors[(from-steps+len(colors))%len(colors)])
+			if colorTotals[next] > 0 {
+				return next, len(colors) - steps
+			}
+		}
+		return c, 0
 	}
 
-	return "", solution.ErrNotImplemented
+	total := 0
+	color := 'r'
+	for {
+		total += colorTotals[color] * 6
+		colorTotals[color] = 0
+		nextColor, n := wheelBack(color)
+		if nextColor == color {
+			break
+		}
+		color = nextColor
+		colorTotals[color]--
+		total += n
+	}
+
+	return strconv.Itoa(total), nil
 }

@@ -21,8 +21,12 @@ var listCmd = &cobra.Command{
 			return nil
 		}
 		for _, d := range days {
+			example := "none" // optional, so its absence isn't "missing"
+			if input.Exists(d, true) {
+				example = "present"
+			}
 			fmt.Fprintf(out, "day %2d  (input: %s, example: %s)\n",
-				d, presence(input.Exists(d, false)), presence(input.Exists(d, true)))
+				d, presence(input.Exists(d, false)), example)
 		}
 		return nil
 	},
