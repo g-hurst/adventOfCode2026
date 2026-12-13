@@ -57,3 +57,21 @@ func TestBlocks(t *testing.T) {
 		}
 	}
 }
+
+func TestCoordinates(t *testing.T) {
+	tests := []struct {
+		in   string
+		want []Coordinate
+	}{
+		{"", nil},
+		{"..\n..", nil},
+		{"#.\n.#", []Coordinate{{0, 0, '#'}, {1, 1, '#'}}},
+		{".@#\r\n#..", []Coordinate{{2, 0, '#'}, {0, 1, '#'}}},
+		{"é#", []Coordinate{{1, 0, '#'}}}, // X counts runes, not bytes
+	}
+	for _, tt := range tests {
+		if got := Coordinates(tt.in, '#'); !slices.Equal(got, tt.want) {
+			t.Errorf("Coordinates(%q) = %v, want %v", tt.in, got, tt.want)
+		}
+	}
+}

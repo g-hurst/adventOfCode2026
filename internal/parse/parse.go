@@ -41,13 +41,23 @@ func Blocks(s string) []string {
 	return strings.Split(strings.ReplaceAll(s, "\r\n", "\n"), "\n\n")
 }
 
-// TODO(you): Grid — pick the representation every grid day will build on.
-//
-//   []string                 cheapest: g[y][x] is a byte, prints as-is, but immutable.
-//   [][]byte                 mutable in place (simulations, marking visited), still dense.
-//   map[image.Point]byte     sparse; out-of-bounds is just a missing key, neighbours are
-//                            p.Add(dir); natural for flood fills and growing/infinite planes,
-//                            but slower and loses row order when printing.
-//
-// func Grid(s string) ??? {
-// }
+// Coordinate is one cell of a text grid. X is the column and Y the row,
+// both counted from 0 at the top left.
+type Coordinate struct {
+	X, Y int
+	Rune rune
+}
+
+// Coordinates returns every cell of the grid that holds r, in reading order
+// (top to bottom, then left to right).
+func Coordinates(s string, r rune) []Coordinate {
+	var out []Coordinate
+	for y, line := range Lines(s) {
+		for x, c := range []rune(line) {
+			if c == r {
+				out = append(out, Coordinate{X: x, Y: y, Rune: c})
+			}
+		}
+	}
+	return out
+}
