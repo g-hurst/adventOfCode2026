@@ -6,4 +6,5 @@ import (
 	_ "github.com/hurstg02/adventOfCode2026/internal/days/day01"
 	_ "github.com/hurstg02/adventOfCode2026/internal/days/day02"
 	_ "github.com/hurstg02/adventOfCode2026/internal/days/day03"
+	_ "github.com/hurstg02/adventOfCode2026/internal/days/day04"
 )
