@@ -129,9 +129,3 @@ skipped if the day has no example file.
 | `internal/input/`      | Input loading, with files in `data/`      |
 | `internal/parse/`      | Parsing helpers: `Lines`, `Ints`, `Blocks` |
 | `internal/solution/`   | The `Solution` interface and day registry |
-
-## A note on puzzle inputs
-
-Advent of Code [asks people not to share their inputs or puzzle text](https://adventofcode.com/about#legal).
-`.gitignore` doesn't currently exclude `internal/input/data/`, so check this before
-making the repository public.
