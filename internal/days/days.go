@@ -1,0 +1,7 @@
+// Package days imports every day package for its init() side effect, which registers
+// it with the solution registry. `aoc new` appends to this import block.
+package days
+
+import (
+	_ "github.com/hurstg02/adventOfCode2026/internal/days/day01"
+)
