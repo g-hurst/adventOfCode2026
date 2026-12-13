@@ -39,6 +39,9 @@ var testTmpl = template.Must(template.New("test").Parse(`package day{{.NN}}
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
 	"github.com/hurstg02/adventOfCode2026/internal/input"
 )
 
@@ -49,9 +52,8 @@ const (
 
 func TestExample(t *testing.T) {
 	in, err := input.Read({{.N}}, true)
-	if err != nil {
-		t.Fatal(err)
-	}
+	require.NoError(t, err)
+
 	tests := []struct {
 		name string
 		fn   func(string) (string, error)
@@ -66,12 +68,8 @@ func TestExample(t *testing.T) {
 				t.Skip("expected answer not filled in yet")
 			}
 			got, err := tt.fn(in)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if got != tt.want {
-				t.Errorf("got %q, want %q", got, tt.want)
-			}
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
 		})
 	}
 }

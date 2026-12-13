@@ -3,39 +3,30 @@ package day02
 import (
 	"testing"
 
-	"github.com/hurstg02/adventOfCode2026/internal/input"
+	"github.com/alecthomas/assert/v2"
+	"github.com/stretchr/testify/require"
 )
 
-const (
-	wantPart1 = "" // fill in once the example answer is known
-	wantPart2 = ""
-)
+func TestPart1Programs(t *testing.T) {
+	for program, want := range map[string]string{
+		"roygbv": "11",
+		"vbgyor": "30",
+		"vvvvvv": "35",
+	} {
+		got, err := Solution{}.Part1(program)
+		require.NoError(t, err)
+		assert.Equal(t, want, got, "Part1(%q) = %s, want %s", program, got, want)
+	}
+}
 
-func TestExample(t *testing.T) {
-	in, err := input.Read(2, true)
-	if err != nil {
-		t.Fatal(err)
-	}
-	tests := []struct {
-		name string
-		fn   func(string) (string, error)
-		want string
-	}{
-		{"part1", Solution{}.Part1, wantPart1},
-		{"part2", Solution{}.Part2, wantPart2},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if tt.want == "" {
-				t.Skip("expected answer not filled in yet")
-			}
-			got, err := tt.fn(in)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if got != tt.want {
-				t.Errorf("got %q, want %q", got, tt.want)
-			}
-		})
+func TestPart2Programs(t *testing.T) {
+	for program, want := range map[string]string{
+		"vrvbvg":             "33",
+		"groovyyoyo":         "55",
+		"roygbvroygbvroygbv": "103",
+	} {
+		got, err := Solution{}.Part2(program)
+		require.NoError(t, err)
+		assert.Equal(t, want, got, "Part2(%q) = %s, want %s", program, got, want)
 	}
 }
