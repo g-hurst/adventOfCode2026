@@ -98,17 +98,16 @@ func runDay(out io.Writer, day int, o runOpts) error {
 	return nil
 }
 
-// runAll runs every registered day in order.
+// runAll runs every registered day in order. A failing day doesn't stop the rest;
+// the failures are returned together so the exit code is still non-zero.
 func runAll(out io.Writer, o runOpts) error {
-	// TODO(you): decide what --all does when a day fails (missing input, a part error).
-	//
-	//   Stop at the first error:  simplest, and the error is the last thing on screen.
-	//   Keep going, then summarise: one broken day doesn't hide the rest; collect the
-	//                               failures (errors.Join is handy) and return them at the end
-	//                               so the exit code is still non-zero.
-	//
-	// solution.Days() gives the days in order; runDay(out, day, o) runs one.
-	return errors.New("run --all: not implemented yet (see TODO in cmd/run.go)")
+	var errs []error
+	for _, day := range solution.Days() {
+		if err := runDay(out, day, o); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errors.Join(errs...)
 }
 
 func init() { rootCmd.AddCommand(newRunCmd()) }

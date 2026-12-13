@@ -46,12 +46,8 @@ func (Solution) Part2(input string) (string, error) {
 
 func makeCounts(input string) (map[int]int, error) {
 	var counts map[int]int = make(map[int]int)
-	for _, line := range parse.Lines(input) {
-		if num, err := strconv.Atoi(line); err == nil {
-			counts[num]++
-		} else {
-			return nil, err
-		}
+	for _, num := range parse.Ints(input) {
+		counts[num]++
 	}
 	return counts, nil
 }

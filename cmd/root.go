@@ -27,8 +27,8 @@ func Execute() error {
 // parseDay parses and range-checks a day argument.
 func parseDay(arg string) (int, error) {
 	day, err := strconv.Atoi(arg)
-	if err != nil || day < 1 || day > 25 {
-		return 0, fmt.Errorf("invalid day %q: want a number from 1 to 25", arg)
+	if err != nil || day < 1 || day > 12 {
+		return 0, fmt.Errorf("invalid day %q: want a number from 1 to 12", arg)
 	}
 	return day, nil
 }
