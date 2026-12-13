@@ -15,8 +15,8 @@ var (
 // It panics on an out-of-range or duplicate day: both are programmer errors that
 // should surface at startup rather than silently dropping a day.
 func Register(day int, s Solution) {
-	if day < 1 || day > 25 {
-		panic(fmt.Sprintf("solution: day %d out of range 1-25", day))
+	if day < 1 || day > 12 {
+		panic(fmt.Sprintf("solution: day %d out of range 1-12", day))
 	}
 	mu.Lock()
 	defer mu.Unlock()
