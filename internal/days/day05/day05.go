@@ -25,25 +25,17 @@ const (
 	OpBksp              // [bksp]
 )
 
-// Button is one microwave button. A and B are the numbers in its label; which
-// of them are used depends on Op (OpOct and OpBksp use neither).
-//
-// MaxDigits is the safety limit: if a press would leave more than MaxDigits
-// digits on the screen, the press does nothing. 0 means no limit.
 type Button struct {
 	Op        Op
 	A, B      int
 	MaxDigits int
 }
 
-// WithMaxDigits returns a copy of b whose presses never show more than n digits.
 func (b Button) WithMaxDigits(n int) Button {
 	b.MaxDigits = n
 	return b
 }
 
-// Press returns the value displayed after pressing b while the screen shows v.
-// A press that would break the MaxDigits limit leaves v unchanged.
 func (b Button) Press(v int) int {
 	w := b.apply(v)
 	if !b.fits(w) {
@@ -51,13 +43,9 @@ func (b Button) Press(v int) int {
 	}
 	return w
 }
-
-// fits reports whether v can be displayed within b's MaxDigits limit.
 func (b Button) fits(v int) bool {
 	return b.MaxDigits == 0 || len(strconv.Itoa(v)) <= b.MaxDigits
 }
-
-// apply performs b's operation on v, ignoring the safety limit.
 func (b Button) apply(v int) int {
 	switch b.Op {
 	case OpAppend:
@@ -75,36 +63,20 @@ func (b Button) apply(v int) int {
 	}
 	panic("day05: unknown button op " + strconv.Itoa(int(b.Op)))
 }
-
-// appendDigits implements [A]: write A after v's digits, or replace v if it is 0.
 func (b Button) appendDigits(v int) int {
 	if v == 0 {
 		return b.A
 	}
 	return atoi(strconv.Itoa(v) + strconv.Itoa(b.A))
 }
-
-// multiply implements [*A].
 func (b Button) multiply(v int) int { return v * b.A }
-
-// divide implements [/A], rounding down (values are never negative).
 func (b Button) divide(v int) int { return v / b.A }
-
-// replace implements [A->B]: every occurrence of A's digits in v becomes B's.
-// Leading zeros in the result are dropped, e.g. 10 with [1->0] shows 0.
 func (b Button) replace(v int) int {
 	return atoi(strings.ReplaceAll(strconv.Itoa(v), strconv.Itoa(b.A), strconv.Itoa(b.B)))
 }
-
-// oct implements [oct]: v's octal digits, read back as a decimal number.
 func (Button) oct(v int) int { return atoi(strconv.FormatInt(int64(v), 8)) }
-
-// bksp implements [bksp]: drop the last digit. Integer division by 10 does
-// exactly that, and gives 0 for a single digit.
 func (Button) bksp(v int) int { return v / 10 }
 
-// atoi parses a string of digits that the button operations built themselves,
-// so it cannot fail unless the number overflows int.
 func atoi(s string) int {
 	n, err := strconv.Atoi(s)
 	if err != nil {
@@ -165,7 +137,7 @@ func (Solution) Part1(input string) (string, error) {
 	}
 
 	seen := map[int]bool{0: true}
-	unexplored := []int{0} // values first reached by the previous round of presses
+	unexplored := []int{0} 
 	for range 3 {
 		var nextUnexplored []int
 		for _, v := range unexplored {
@@ -199,7 +171,7 @@ func (Solution) Part2(input string) (string, error) {
 	}
 
 	seen := map[int]bool{0: true}
-	unexplored := []int{0} // values first reached by the previous round of presses
+	unexplored := []int{0} 
 	for len(unexplored) > 0 {
 		var nextUnexplored []int
 		for _, v := range unexplored {
