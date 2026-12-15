@@ -13,3 +13,8 @@ type Solution interface {
 // ErrNotImplemented is returned by a part that has not been solved yet.
 // The CLI reports it without treating it as a failure.
 var ErrNotImplemented = errors.New("not implemented")
+
+// ErrSkipped is returned (usually wrapped with a reason) by a part that cannot
+// run on the input it was given, e.g. an example too small for the question.
+// The CLI reports it with the reason without treating it as a failure.
+var ErrSkipped = errors.New("skipped")

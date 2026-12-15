@@ -60,7 +60,7 @@ func newRunCmd() *cobra.Command {
 }
 
 // runDay resolves the input (--input > --example > real) and runs the requested parts.
-// A part returning ErrNotImplemented is reported but is not a failure.
+// A part returning ErrNotImplemented or ErrSkipped is reported but is not a failure.
 func runDay(out io.Writer, day int, o runOpts) error {
 	sol, ok := solution.Get(day)
 	if !ok {
@@ -95,6 +95,8 @@ func runDay(out io.Writer, day int, o runOpts) error {
 		switch {
 		case errors.Is(err, solution.ErrNotImplemented):
 			fmt.Fprintf(out, "Day %02d part %d: not implemented\n", day, p.n)
+		case errors.Is(err, solution.ErrSkipped):
+			fmt.Fprintf(out, "Day %02d part %d: %v\n", day, p.n, err)
 		case err != nil:
 			return fmt.Errorf("day %d part %d: %w", day, p.n, err)
 		default:
